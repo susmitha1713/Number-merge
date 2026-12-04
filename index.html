@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Merge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="homeScreen">
+
+    <h1>Number Merge ♡</h1>
+<p>A little game of big numbers</p>
+
+    <div class="home-preview">
+        <span>2</span>
+        <span>4</span>
+        <span>8</span>
+        <span>16</span>
+    </div>
+
+    <button onclick="startGame()">PLAY ♡</button>
+
+    <button onclick="showInstructions()">HOW TO PLAY</button>
+
+    <button onclick="showSettings()">SETTINGS ⚙</button>
+
+    <p id="homeBest">Best: 0</p>
+
+    <p class="menu-credit">HOLLOW NOVA ♡</p>
+
+  </div>
+  <div id="instructionsScreen">
+
+    <h1>How to Play ♡</h1>
+
+    <div class="instruction-card">
+        <h2>1. Swipe</h2>
+        <p>Swipe up, down, left or right to move the tiles.</p>
+    </div>
+
+    <div class="instruction-card">
+        <h2>2. Merge</h2>
+        <p>Match two tiles with the same number to combine them.</p>
+    </div>
+
+    <div class="instruction-card">
+        <h2>3. Reach 2048</h2>
+        <p>Keep merging until you create the magical 2048 tile!</p>
+    </div>
+
+    <div class="instruction-card">
+        <h2>4. Endless Mode</h2>
+        <p>Reached 2048? Keep playing and aim for even bigger numbers!</p>
+    </div>
+
+    <button onclick="backToHome()">BACK ♡</button>
+
+    <p class="menu-credit">HOLLOW NOVA ♡</p>
+
+  </div>
+  <div id="settingsScreen">
+
+    <h1>Settings ♡</h1>
+
+    <div class="setting-card">
+        <h2>Sound Effects</h2>
+        <button onclick="toggleSound()" id="settingsSoundBtn">
+            🔊 Sound: ON
+        </button>
+    </div>
+
+    <div class="setting-card">
+        <h2>Vibration</h2>
+        <button onclick="toggleVibration()" id="vibrationBtn">
+            OFF
+        </button>
+    </div>
+
+    <h2>Choose Theme</h2>
+
+    <button onclick="changeTheme('pastel')">Pastel 🌸</button>
+    <button onclick="changeTheme('dark')">Dark 🌙</button>
+    <button onclick="changeTheme('lavender')">Lavender 💜</button>
+
+    <button onclick="backToHome()">BACK ♡</button>
+
+    <p class="menu-credit">HOLLOW NOVA ♡</p>
+
+  </div>
+
+
+    <div id="game">
+      
+      <h1>Number Merge ♡</h1>
+
+    <p>A little game of big numbers</p>
+        <div id="score">Score: 0</div>
+        <div id="best">Best: 0</div>
+
+ <button onclick="confirmNewGame()">New Game</button>
+      <button onclick="pauseGame()" id="pauseBtn">
+    Pause
+      </button>
+        <div id="board"></div>
+      <div id="gameOver" class="game-over">
+    <div class="game-over-card">
+
+        <h2>Game Over!</h2>
+        <p>Every ending is a new beginning!</p>
+
+        <h3>Your Score</h3>
+        <div id="finalScore">0</div>
+
+        <h3>Best Score</h3>
+        <div id="finalBest">0</div>
+
+        <button onclick="confirmNewGame()">
+    Play Again ↻
+        </button>
+
+        <p>A GAME BY HOLLOW NOVA</p>
+
+    </div>
+      </div>
+      
+<div id="victoryScreen" class="game-over">
+    <div class="game-over-card victory-card">
+
+        <h2>YOU DID IT!</h2>
+
+        <div class="trophy">🏆 🎉 ✨</div>
+
+        <p>You reached the magical number!</p>
+
+        <div class="winning-tile">2048</div>
+
+        <h3>Amazing work!</h3>
+
+        <button onclick="confirmNewGame()">Play Again ↻</button>
+      <button onclick="continueGame()">
+    Keep Playing ♡
+      </button>
+      
+
+        <p>A GAME BY HOLLOW NOVA</p>
+
+    </div>
+
+</div>
+
+    </div>
+<div id="pauseScreen" class="game-over">
+    <div class="game-over-card">
+        <h2>PAUSED</h2>
+        <p>Take a little break ♡</p>
+
+        <button onclick="resumeGame()">Resume</button>
+        <button onclick="confirmNewGame()">New Game</button>
+      <button onclick="goHome()">⌂ Home</button>
+      <button onclick="toggleSound()" id="soundBtn">
+    🔊 Sound: ON
+      </button>
+      <p class="menu-credit">HOLLOW NOVA ♡</p>
+    </div>
+</div>
+<div id="confirmScreen" class="game-over" style="display: none;">
+    <div class="game-over-card">
+        <h2>Start a New Game? ♡</h2>
+
+        <p>Your current progress will be lost.</p>
+
+        <button onclick="startNewGameConfirmed()">
+            YES, START NEW GAME
+        </button>
+
+        <button onclick="cancelNewGame()">
+            CANCEL
+        </button>
+    </div>
+  </div>
+    <script src="script.js"></script>
+
+</body>
+</html>
